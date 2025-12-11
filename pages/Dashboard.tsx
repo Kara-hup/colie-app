@@ -22,8 +22,7 @@ const data = [
 ];
 
 export const Dashboard: React.FC<DashboardProps> = ({ user }) => {
-  // Filter mock data for the current user view
-  // In a real app, this would be an API call based on user ID
+ 
   const myTrips = MOCK_TRIPS; 
   const myPackages = MOCK_PACKAGES;
 

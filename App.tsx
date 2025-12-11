@@ -63,7 +63,7 @@ const App: React.FC = () => {
         <footer className="bg-white border-t border-slate-200 mt-auto">
           <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
             <p className="text-center text-slate-400">
-              &copy; 2025 Coins-GP+. Tous droits réservés.
+              &copy; 2025 CodeRise. Tous droits réservés.
             </p>
           </div>
         </footer>

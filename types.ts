@@ -7,6 +7,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  phoneNumber?: string;
   role: UserRole; // Current active view
   avatar: string;
 }
@@ -21,6 +22,7 @@ export interface Trip {
   pricePerKg: number;
   userAvatar?: string;
   userName?: string;
+  userPhone?: string;
 }
 
 export interface Package {
@@ -35,6 +37,7 @@ export interface Package {
   image?: string;
   userAvatar?: string;
   userName?: string;
+  userPhone?: string;
 }
 
 export interface Stats {

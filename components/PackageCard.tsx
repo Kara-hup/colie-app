@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Package } from '../types';
-import { Package as Box, Calendar, Weight, MapPin } from 'lucide-react';
+import { Package as Box, Calendar, Weight, MapPin, Phone, MessageCircle } from 'lucide-react';
 
 interface PackageCardProps {
   pkg: Package;
 }
 
 export const PackageCard: React.FC<PackageCardProps> = ({ pkg }) => {
+  const [showContact, setShowContact] = useState(false);
+
   return (
     <div className="bg-white rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow p-5 flex flex-col h-full">
       <div className="flex gap-4 mb-4">
@@ -37,14 +39,42 @@ export const PackageCard: React.FC<PackageCardProps> = ({ pkg }) => {
         </div>
       </div>
 
-      <div className="mt-auto flex items-center justify-between pt-3 border-t border-slate-50">
-        <div className="flex items-center gap-2">
-          <img src={pkg.userAvatar} alt={pkg.userName} className="w-6 h-6 rounded-full" />
-          <span className="text-xs text-slate-600">{pkg.userName}</span>
+      <div className="mt-auto pt-3 border-t border-slate-50">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2">
+            <img src={pkg.userAvatar} alt={pkg.userName} className="w-6 h-6 rounded-full" />
+            <span className="text-xs text-slate-600">{pkg.userName}</span>
+          </div>
         </div>
-        <button className="text-xs font-medium text-blue-600 hover:text-blue-700">
-          Faire une offre
-        </button>
+        
+
+        {!showContact ? (
+          <button 
+            onClick={() => setShowContact(true)}
+            className="w-full text-xs font-medium text-blue-600 hover:text-blue-700 border border-blue-100 rounded-md py-1.5 hover:bg-blue-50 transition-colors"
+          >
+            Contacter l'expéditeur
+          </button>
+        ) : (
+          <div className="grid grid-cols-2 gap-2 animate-in fade-in zoom-in duration-200">
+            <a 
+              href={`tel:${pkg.userPhone}`}
+              className="flex items-center justify-center gap-1 bg-slate-900 text-white py-1.5 rounded-md text-xs font-medium hover:bg-slate-800 transition-colors"
+            >
+              <Phone size={12} />
+              Appeler
+            </a>
+            <a 
+              href={`https://wa.me/${pkg.userPhone?.replace(/\s+/g, '')}`}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-center gap-1 bg-green-500 text-white py-1.5 rounded-md text-xs font-medium hover:bg-green-600 transition-colors"
+            >
+              <MessageCircle size={12} />
+              WhatsApp
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Trip } from '../types';
-import { Plane, Calendar, Weight, Wallet } from 'lucide-react';
+import { Plane, Calendar, Weight, Phone, MessageCircle } from 'lucide-react';
 
 interface TripCardProps {
   trip: Trip;
 }
 
 export const TripCard: React.FC<TripCardProps> = ({ trip }) => {
+  const [showContact, setShowContact] = useState(false);
+
   return (
     <div className="bg-white rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow p-5 flex flex-col h-full">
       <div className="flex justify-between items-start mb-4">
@@ -53,9 +55,33 @@ export const TripCard: React.FC<TripCardProps> = ({ trip }) => {
         </div>
       </div>
       
-      <button className="w-full mt-4 bg-slate-50 hover:bg-slate-100 text-blue-600 font-medium py-2 rounded-lg text-sm transition-colors border border-slate-200 hover:border-blue-200">
-        Contacter
-      </button>
+      {!showContact ? (
+        <button 
+          onClick={() => setShowContact(true)}
+          className="w-full mt-4 bg-slate-50 hover:bg-slate-100 text-blue-600 font-medium py-2 rounded-lg text-sm transition-colors border border-slate-200 hover:border-blue-200"
+        >
+          Contacter
+        </button>
+      ) : (
+        <div className="w-full mt-4 grid grid-cols-2 gap-2 animate-in fade-in zoom-in duration-200">
+          <a 
+            href={`tel:${trip.userPhone}`}
+            className="flex items-center justify-center gap-2 bg-slate-900 text-white py-2 rounded-lg text-sm font-medium hover:bg-slate-800 transition-colors"
+          >
+            <Phone size={14} />
+            Appeler
+          </a>
+          <a 
+            href={`https://wa.me/${trip.userPhone?.replace(/\s+/g, '')}`}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center gap-2 bg-green-500 text-white py-2 rounded-lg text-sm font-medium hover:bg-green-600 transition-colors"
+          >
+            <MessageCircle size={14} />
+            WhatsApp
+          </a>
+        </div>
+      )}
     </div>
   );
 };

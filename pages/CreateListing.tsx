@@ -9,12 +9,12 @@ interface CreateListingProps {
 
 export const CreateListing: React.FC<CreateListingProps> = ({ user }) => {
   const navigate = useNavigate();
-  // We can default the type based on user role, but allow switching
+  // Nous pouvons définir le type par défaut en fonction du rôle de l'utilisateur, tout en autorisant la modification.
   const [type, setType] = useState<'trip' | 'package'>(user.role === UserRole.TRAVELER ? 'trip' : 'package');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Logic to save would go here
+    // La logique à sauvegarder se trouverait ici.
     alert("Annonce créée avec succès ! (Simulation)");
     navigate('/dashboard');
   };
@@ -28,7 +28,7 @@ export const CreateListing: React.FC<CreateListingProps> = ({ user }) => {
         </div>
 
         <div className="p-8">
-          {/* Type Toggle */}
+          {/* Type Basculer */}
           <div className="grid grid-cols-2 gap-4 mb-8">
             <button
               onClick={() => setType('trip')}

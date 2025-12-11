@@ -15,6 +15,7 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
       id: role === UserRole.TRAVELER ? 'u2' : 'u5',
       name: role === UserRole.TRAVELER ? 'Sarah Miller' : 'Ahmed Kamal',
       email: 'test@example.com',
+      phoneNumber: role === UserRole.TRAVELER ? '+33 6 12 34 56 78' : '+212 6 12 34 56 78',
       role: role,
       avatar: role === UserRole.TRAVELER ? 'https://picsum.photos/seed/sarah/100/100' : 'https://picsum.photos/seed/ahmed/100/100'
     };

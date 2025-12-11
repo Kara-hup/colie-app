@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { User, UserRole } from '../types';
-import { Plane, Package } from 'lucide-react';
+import { Plane, Package, Phone } from 'lucide-react';
 
 interface SignupProps {
   onLogin: (user: User) => void;
@@ -11,6 +11,7 @@ export const Signup: React.FC<SignupProps> = ({ onLogin }) => {
   const navigate = useNavigate();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<UserRole>(UserRole.TRAVELER);
 
@@ -23,6 +24,7 @@ export const Signup: React.FC<SignupProps> = ({ onLogin }) => {
       id: `u-${Date.now()}`,
       name: name || 'Nouvel Utilisateur',
       email: email,
+      phoneNumber: phone,
       role: role,
       avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'User')}&background=random&color=fff`
     };
@@ -110,6 +112,25 @@ export const Signup: React.FC<SignupProps> = ({ onLogin }) => {
             </div>
 
             <div>
+              <label htmlFor="phone" className="block text-sm font-medium text-slate-700">Numéro de téléphone</label>
+              <div className="mt-1 relative rounded-md shadow-sm">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Phone className="h-4 w-4 text-slate-400" />
+                </div>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="+33 6 12 34 56 78"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-md placeholder-slate-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
               <label htmlFor="password" className="block text-sm font-medium text-slate-700">Mot de passe</label>
               <div className="mt-1">
                 <input
@@ -130,7 +151,7 @@ export const Signup: React.FC<SignupProps> = ({ onLogin }) => {
                 type="submit"
                 className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500"
               >
-                Créer mon compte
+                Creer mon compte
               </button>
             </div>
           </form>
