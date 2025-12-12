@@ -19,7 +19,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({ pkg }) => {
           <div className="flex justify-between items-start">
             <h3 className="font-medium text-slate-900 line-clamp-1">{pkg.description}</h3>
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-              {pkg.reward}€
+               {pkg.reward.toLocaleString('fr-FR')} FCFA
             </span>
           </div>
           <div className="mt-2 text-xs text-slate-500 space-y-1">

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { User, UserRole } from '../types';
 import { useNavigate } from 'react-router-dom';
-import { Plane, Package, Calendar, Weight, DollarSign, ArrowRight } from 'lucide-react';
+import { Plane, Package, Calendar, Weight, DollarSign, ArrowRight, Banknote } from 'lucide-react';
 
 interface CreateListingProps {
   user: User;
@@ -84,7 +84,7 @@ export const CreateListing: React.FC<CreateListingProps> = ({ user }) => {
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1 flex items-center gap-1">
-                  <DollarSign size={14} /> {type === 'trip' ? 'Prix/Kg' : 'Récompense'}
+                  <Banknote size={14} /> {type === 'trip' ? 'Prix/Kg (FCFA)' : 'Récompense (FCFA)'}
                 </label>
                 <input required type="number" min="1" placeholder={type === 'trip' ? '10' : '50'} className="w-full rounded-lg border-slate-300 border p-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
               </div>

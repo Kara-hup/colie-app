@@ -23,7 +23,7 @@ export const TripCard: React.FC<TripCardProps> = ({ trip }) => {
           </div>
         </div>
         <div className="text-right">
-          <span className="block text-lg font-bold text-blue-600">{trip.pricePerKg}€<span className="text-xs font-normal text-slate-400">/kg</span></span>
+          <span className="block text-lg font-bold text-blue-600">{trip.pricePerKg.toLocaleString('fr-FR')} FCFA<span className="text-xs font-normal text-slate-400">/kg</span></span>
         </div>
       </div>
 
